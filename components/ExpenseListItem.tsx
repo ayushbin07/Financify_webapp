@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { Expense } from '../types';
 import { TagIcon, CalendarIcon, PencilIcon, TrashIcon } from './icons';
@@ -6,16 +7,17 @@ interface ExpenseListItemProps {
   expense: Expense;
   onEdit: () => void;
   onDelete: () => void;
+  isInteractive: boolean;
 }
 
-const ExpenseListItem: React.FC<ExpenseListItemProps> = ({ expense, onEdit, onDelete }) => {
+const ExpenseListItem: React.FC<ExpenseListItemProps> = ({ expense, onEdit, onDelete, isInteractive }) => {
   const formattedAmount = new Intl.NumberFormat('en-IN', {
     style: 'currency',
     currency: 'INR',
   }).format(expense.amount);
 
   return (
-    <li className="flex items-center justify-between p-4 hover:bg-slate-50 transition-colors group">
+    <li className={`flex items-center justify-between p-4 transition-colors ${isInteractive ? 'group hover:bg-slate-50' : ''}`}>
       <div className="flex-1 min-w-0">
         <p className="text-md font-semibold text-slate-800 truncate">{expense.name}</p>
         <div className="flex items-center gap-4 text-sm text-slate-500 mt-1">

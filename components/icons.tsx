@@ -17,11 +17,21 @@ export const LightbulbIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) =>
 );
 
 export const LogoIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+    </svg>
+);
+
+export const PencilIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+);
+
+export const TrashIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
 );
 
 export const SearchIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
 );
 
 export const MailIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
@@ -29,22 +39,17 @@ export const MailIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
 );
 
 export const WhatsAppIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" {...props}><path d="M16.75 13.96c.25.13.43.2.5.33.07.13.07.68-.02.82-.09.13-.58.55-1.12.65-.54.1-1.02.1-1.5-.05-1.09-.34-2.16-1.25-2.16-1.25s-.87-.76-1.89-2.05c-1.02-1.29-1.26-1.55-1.5-2.04-.24-.49-.12-1 .04-1.13.16-.13.34-.17.47-.17.13 0 .28.01.4.03.12.02.2.03.3.28.1.25.38.9.38.9s.09.21.03.39c-.06.18-.09.28-.15.36-.06.08-.12.15-.21.23-.09.08-.18.15-.25.23-.07.08-.14.15-.14.24 0 .09.07.18.15.28.08.1.18.21.28.33.3.33.82.93 1.6 1.6.78.67 1.41 1.05 1.78 1.18.37.13.48.12.63-.04.15-.16.63-1.09.63-1.09s.18-.33.39-.43c.21-.1.4-.1.56-.04Z"/><path d="M12.04 2a10 10 0 0 0-9.98 10.03 10 10 0 0 0 1.99 6.09l-1.93 5.8 5.9-1.92A10 10 0 0 0 12.04 22a10 10 0 0 0 10-10 10 10 0 0 0-10-10Zm0 18.27a8.23 8.23 0 0 1-4.2-1.18l-.3-.18-3.12 1.02 1.04-3.04-.2-.32a8.23 8.23 0 0 1-1.28-4.58 8.23 8.23 0 0 1 16.46 0 8.23 8.23 0 0 1-8.4 8.27Z"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" {...props}><path d="M16.75 13.96c.25.13.43.2.5.33.07.13.07.58-.02.75-.09.17-.43.55-1.32.75-.89.2-1.58.2-2.16.1-.58-.1-1.25-.25-1.83-.5-.58-.25-1.12-.6-1.57-1.05-.45-.45-.8-1-1.05-1.57-.25-.58-.4-1.25-.5-1.83-.1-.58-.1-1.27.1-2.16.2-.89.6-1.23.77-1.32.17-.09.5-.09.67-.02.17.07.28.18.35.25.07.07.18.15.25.23.07.08.15.17.23.25.08.08.2.18.23.25.03.07.03.1-.02.2-.05.1-.1.18-.23.34-.13.16-.25.32-.3.37-.05.05-.1.1-.1.18s.05.15.1.2c.05.05.1.1.15.15s.1.1.15.15c.5.5.98.92 1.5 1.25.52.33 1.08.52 1.7.6.62.08 1.15.03 1.6-.1.45-.13.8-.3 1.08-.5.28-.2.47-.4.6-.6.13-.2.2-.4.25-.6.05-.2.03-.4-.02-.5-.05-.1-.13-.18-.2-.23-.07-.05-.15-.1-.23-.15s-.15-.1-.2-.15c-.05-.05-.1-.1-.15-.15s-.1-.1-.15-.15c-.08-.08-.15-.15-.2-.23-.05-.08-.1-.15-.15-.23s-.1-.15-.1-.2c0-.05.03-.1.08-.15s.1-.1.15-.15c.08-.05.15-.1.23-.15.08-.05.17-.1.25-.13.08-.03.15-.05.2-.05.05 0 .1.02.15.03.05.01.1.05.13.08.03.03.07.07.1.1.03.03.05.07.07.1.02.03.03.07.03.1zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"/></svg>
 );
 
-export const PencilIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-    <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
-    <path d="m15 5 4 4"/>
-  </svg>
+export const InfoIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
 );
 
-export const TrashIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-    <path d="M3 6h18"/>
-    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>
-    <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
-    <line x1="10" y1="11" x2="10" y2="17"/>
-    <line x1="14" y1="11" x2="14" y2="17"/>
-  </svg>
+export const GripVerticalIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><circle cx="9" cy="12" r="1"/><circle cx="9" cy="5" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="19" r="1"/></svg>
+);
+
+export const ScheduledIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h5"/><path d="M17.5 17.5 16 16.25V14"/><circle cx="16" cy="16" r="5.5"/></svg>
 );

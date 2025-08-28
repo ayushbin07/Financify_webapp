@@ -1,37 +1,45 @@
-
 import { GoogleGenAI } from "@google/genai";
 import { Expense } from '../types';
 
-if (!process.env.API_KEY) {
-    console.warn("API_KEY environment variable not set. Gemini API calls will fail.");
-}
+const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
 
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY! });
+export async function getFinancialTip(expenses: Expense[]): Promise<string> {
+  if (!process.env.API_KEY) {
+    return "API key is missing. Please configure your environment variables.";
+  }
+  
+  if (expenses.length < 3) {
+    return "Start by adding a few more expenses, and I'll be able to give you a personalized financial tip!";
+  }
 
-export const getFinancialTip = async (expenses: Expense[]): Promise<string> => {
-    if (expenses.length === 0) {
-        return "Start by adding some expenses to get your first financial tip!";
-    }
+  const recentExpenses = expenses.slice(0, 20); // Limit to recent 20 for prompt size
+  const expensesSummary = recentExpenses.map(e => `- ${e.name}: ₹${e.amount} on ${e.category}`).join('\n');
+
+  const prompt = `
+    Based on the following recent expenses, provide a single, short, and actionable financial tip (max 30 words). The user is in India (currency is INR).
+    Do not greet the user or use any preamble. Just provide the tip directly.
     
-    if (!process.env.API_KEY) {
-        return "Gemini API key is not configured. Please set the API_KEY environment variable to use this feature.";
+    Recent Expenses:
+    ${expensesSummary}
+
+    Example Tip: "Consider creating a budget for 'Dining Out' to manage your spending in that category."
+    
+    Your Tip:
+  `;
+
+  try {
+    const response = await ai.models.generateContent({
+      model: 'gemini-2.5-flash',
+      contents: prompt,
+    });
+    
+    const text = response.text;
+    if (!text) {
+        return "Couldn't generate a tip right now. Please try again later.";
     }
-
-    try {
-        const prompt = `Based on the following JSON of recent expenses, provide one short, actionable financial tip for personal budgeting. The tip should be encouraging and easy to understand. Keep the response to 1-2 sentences.
-
-Expenses:
-${JSON.stringify(expenses.slice(0, 10), null, 2)}
-`;
-
-        const response = await ai.models.generateContent({
-            model: 'gemini-2.5-flash',
-            contents: prompt,
-        });
-
-        return response.text;
-    } catch (error) {
-        console.error("Error fetching financial tip from Gemini:", error);
-        return "Sorry, I couldn't fetch a financial tip at the moment. Please try again later.";
-    }
-};
+    return text.trim();
+  } catch (error) {
+    console.error("Error fetching financial tip from Gemini:", error);
+    return "Sorry, I'm having trouble connecting to the AI service. Please check your connection and API key.";
+  }
+}
