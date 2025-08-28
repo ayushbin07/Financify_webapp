@@ -1,0 +1,5 @@
+{
+  "name": "Financify - Personal Expense Tracker",
+  "description": "A clean and simple personal expense tracker to quickly log expenses and view summaries. It provides daily and monthly totals and offers AI-powered financial tips.",
+  "requestFramePermissions": []
+}
